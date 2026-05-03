@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TonPaLearn - AI Chatbot สำหรับคลินิกและธุรกิจสุขภาพ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background: #f0f4f8;
+            color: #1E293B;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* === HEADER === */
+        .header {
+            background: linear-gradient(135deg, #0D9488 0%, #0F766E 50%, #134E4A 100%);
+            padding: 28px 36px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -40px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: 80px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .logo-text {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            color: rgba(255,255,255,0.7);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-badge {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #FCD34D;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 span {
+            color: #FCD34D;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === PAIN POINTS === */
+        .pain-section {
+            padding: 22px 36px 16px;
+            background: #FEF3C7;
+            border-bottom: 2px solid #FDE68A;
+        }
+
+        .pain-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #92400E;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 12px;
+            color: #78350F;
+            line-height: 1.4;
+        }
+
+        .pain-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pain-stat {
+            font-weight: 700;
+            color: #DC2626;
+        }
+
+        /* === SOLUTION === */
+        .solution-section {
+            padding: 22px 36px;
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #0D9488;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #134E4A;
+            margin-bottom: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .feature-card {
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #0D9488, #14B8A6);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .feature-emoji {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .feature-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #134E4A;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 11px;
+            color: #5F7A76;
+            line-height: 1.5;
+        }
+
+        /* === RESULTS === */
+        .results-section {
+            padding: 20px 36px;
+            background: linear-gradient(135deg, #134E4A 0%, #0F766E 100%);
+            margin: 0;
+        }
+
+        .results-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #5EEAD4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .result-card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 14px 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: #FCD34D;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .result-unit {
+            font-size: 14px;
+            color: #FDE68A;
+        }
+
+        .result-desc {
+            font-size: 10px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.3;
+        }
+
+        /* === PRICING === */
+        .pricing-section {
+            padding: 20px 36px;
+        }
+
+        .pricing-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #0D9488;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .price-card {
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px 14px;
+            text-align: center;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .price-card.featured {
+            border-color: #0D9488;
+            background: linear-gradient(180deg, #F0FDFA 0%, #fff 100%);
+            box-shadow: 0 4px 20px rgba(13,148,136,0.15);
+        }
+
+        .price-card.featured::before {
+            content: 'แนะนำ';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 10px;
+        }
+
+        .price-plan {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .price-amount {
+            font-size: 24px;
+            font-weight: 900;
+            color: #0D9488;
+        }
+
+        .price-amount span {
+            font-size: 12px;
+            font-weight: 500;
+            color: #94A3B8;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .price-features li {
+            font-size: 10.5px;
+            color: #475569;
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            line-height: 1.3;
+        }
+
+        .price-features .check {
+            color: #0D9488;
+            font-weight: 700;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        /* === CTA === */
+        .cta-section {
+            padding: 18px 36px 20px;
+            background: #F8FAFC;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cta-left h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #134E4A;
+            margin-bottom: 4px;
+        }
+
+        .cta-left p {
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .cta-contacts {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cta-contact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .cta-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .cta-icon.line { background: #06C755; }
+        .cta-icon.tel { background: #0D9488; }
+        .cta-icon.web { background: #1E293B; }
+
+        .cta-contact-text {
+            font-size: 10px;
+            color: #94A3B8;
+            font-weight: 500;
+        }
+
+        .cta-contact-value {
+            font-size: 12px;
+            color: #1E293B;
+            font-weight: 700;
+        }
+
+        /* === PRINT === */
+        @media print {
+            body { background: #fff; }
+            .page {
+                margin: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: 100vh;
+            }
+        }
+
+        @media screen {
+            .page {
+                box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+                margin: 30px auto;
+                border-radius: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">🌿</div>
+                    <div>
+                        <div class="logo-text">TonPaLearn</div>
+                        <div class="logo-sub">AI Chatbot Solutions</div>
+                    </div>
+                </div>
+                <div class="header-badge">ทดลองใช้ฟรี 14 วัน</div>
+            </div>
+            <h1>AI Chatbot ที่ช่วยให้คลินิกของคุณ<br><span>ไม่พลาดลูกค้าแม้แต่คนเดียว</span></h1>
+            <p>ตอบลูกค้าอัตโนมัติ 24 ชม. | จัดการนัดหมาย | ลด No-show | เพิ่มยอดจอง</p>
+        </div>
+
+        <!-- PAIN POINTS -->
+        <div class="pain-section">
+            <div class="pain-title">⚡ ปัญหาที่คลินิกกำลังเจอ</div>
+            <div class="pain-grid">
+                <div class="pain-item">
+                    <span class="pain-icon">😩</span>
+                    <div>ตอบ LINE/inbox ไม่ทัน ลูกค้าหนีไปคลินิกอื่น คิดเป็น <span class="pain-stat">30% ของรายได้ที่หาย</span></div>
+                </div>
+                <div class="pain-item">
+                    <span class="pain-icon">📅</span>
+                    <div>ลูกค้า <span class="pain-stat">No-show 20-30%</span> เพราะลืมนัด ไม่มีระบบเตือน</div>
+                </div>
+                <div class="pain-item">
+                    <span class="pain-icon">💸</span>
+                    <div>จ้างแอดมิน <span class="pain-stat">15,000-25,000 บ./เดือน</span> แต่ตอบได้แค่ในเวลางาน</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOLUTION -->
+        <div class="solution-section">
+            <div class="section-label">Solution</div>
+            <div class="section-title">TonPaLearn AI Chatbot ทำอะไรได้บ้าง?</div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-emoji">🤖</div>
+                    <div class="feature-name">ตอบอัตโนมัติ 24 ชม.</div>
+                    <div class="feature-desc">AI เข้าใจภาษาไทย ตอบคำถามเรื่องบริการ ราคา โปรโมชัน ได้ทันที แม้ตี 3</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">📋</div>
+                    <div class="feature-name">จัดการนัดหมายอัจฉริยะ</div>
+                    <div class="feature-desc">ลูกค้าจองคิวผ่าน LINE ได้เลย พร้อมส่ง reminder อัตโนมัติลด No-show</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">📊</div>
+                    <div class="feature-name">Dashboard ข้อมูลลูกค้า</div>
+                    <div class="feature-desc">เห็นภาพรวมลูกค้า คนไหนมาบ่อย คนไหนหาย ทำ remarketing ได้แม่นยำ</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">🔄</div>
+                    <div class="feature-name">Follow-up อัตโนมัติ</div>
+                    <div class="feature-desc">ส่งข้อความดูแลหลังใช้บริการ แจ้งโปรโมชัน เพิ่ม retention และ rebooking</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results-section">
+            <div class="results-label">ผลลัพธ์ที่คาดหวัง</div>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-number">50<span class="result-unit">%</span></div>
+                    <div class="result-desc">ลด No-show<br>จากระบบ reminder</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">24<span class="result-unit">ชม.</span></div>
+                    <div class="result-desc">ตอบลูกค้าได้<br>ตลอด 24 ชั่วโมง</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">3<span class="result-unit">x</span></div>
+                    <div class="result-desc">เพิ่มอัตรา<br>การจองนัด</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">70<span class="result-unit">%</span></div>
+                    <div class="result-desc">ลดภาระงาน<br>แอดมิน</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRICING -->
+        <div class="pricing-section">
+            <div class="pricing-label">แพ็กเกจ</div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="price-plan">Starter</div>
+                    <div class="price-amount">1,990 <span>บ./เดือน</span></div>
+                    <ul class="price-features">
+                        <li><span class="check">✓</span> AI Chatbot ตอบอัตโนมัติ</li>
+                        <li><span class="check">✓</span> รองรับ 500 แชท/เดือน</li>
+                        <li><span class="check">✓</span> ระบบจองนัด</li>
+                        <li><span class="check">✓</span> LINE OA integration</li>
+                    </ul>
+                </div>
+                <div class="price-card featured">
+                    <div class="price-plan">Professional</div>
+                    <div class="price-amount">3,990 <span>บ./เดือน</span></div>
+                    <ul class="price-features">
+                        <li><span class="check">✓</span> ทุกอย่างใน Starter</li>
+                        <li><span class="check">✓</span> แชทไม่จำกัด</li>
+                        <li><span class="check">✓</span> Reminder อัตโนมัติ</li>
+                        <li><span class="check">✓</span> Dashboard + Analytics</li>
+                        <li><span class="check">✓</span> Follow-up อัตโนมัติ</li>
+                    </ul>
+                </div>
+                <div class="price-card">
+                    <div class="price-plan">Enterprise</div>
+                    <div class="price-amount">ติดต่อ <span>เรา</span></div>
+                    <ul class="price-features">
+                        <li><span class="check">✓</span> ทุกอย่างใน Pro</li>
+                        <li><span class="check">✓</span> Multi-branch support</li>
+                        <li><span class="check">✓</span> Custom AI training</li>
+                        <li><span class="check">✓</span> API integration</li>
+                        <li><span class="check">✓</span> Dedicated support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <div class="cta-left">
+                <h3>🌿 เริ่มต้นวันนี้ ทดลองฟรี 14 วัน</h3>
+                <p>ไม่ต้องผูกบัตร ยกเลิกได้ทุกเมื่อ ผมเซ็ตให้ทุกอย่าง</p>
+            </div>
+            <div class="cta-contacts">
+                <div class="cta-contact">
+                    <div class="cta-icon line">💬</div>
+                    <div>
+                        <div class="cta-contact-text">LINE OA</div>
+                        <div class="cta-contact-value">@tonpalearn</div>
+                    </div>
+                </div>
+                <div class="cta-contact">
+                    <div class="cta-icon tel">📞</div>
+                    <div>
+                        <div class="cta-contact-text">โทร</div>
+                        <div class="cta-contact-value">0XX-XXX-XXXX</div>
+                    </div>
+                </div>
+                <div class="cta-contact">
+                    <div class="cta-icon web">🌐</div>
+                    <div>
+                        <div class="cta-contact-text">Website</div>
+                        <div class="cta-contact-value">tonpalearn.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
